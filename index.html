@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Service Selection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Event Service Selection</h1>
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Event Type</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Package</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Facilities</div>
+                </div>
+            </div>
+        </div>
+
+        <form id="eventForm" method="POST" action="">
+
+            <!-- Step 1: Event Type -->
+            <div class="step-container active" id="step1">
+                <h2>Select Event Type</h2>
+                <div class="radio-grid">
+                    <label class="radio-card">
+                        <input type="radio" name="event" value="marriage">
+                        <div class="card-content">
+                            <div class="icon">💍</div>
+                            <h3>Marriage</h3>
+                            <p>Wedding ceremonies and receptions</p>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="event" value="birthday">
+                        <div class="card-content">
+                            <div class="icon">🎂</div>
+                            <h3>Birthday Party</h3>
+                            <p>Birthday celebrations and parties</p>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="event" value="conference">
+                        <div class="card-content">
+                            <div class="icon">📊</div>
+                            <h3>Conference</h3>
+                            <p>Professional meetings and conferences</p>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="event" value="reception">
+                        <div class="card-content">
+                            <div class="icon">🎉</div>
+                            <h3>Reception</h3>
+                            <p>Corporate and social receptions</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Package -->
+            <div class="step-container" id="step2">
+                <h2>Select Package</h2>
+                <div class="radio-grid">
+                    <label class="radio-card">
+                        <input type="radio" name="package" value="standard">
+                        <div class="card-content">
+                            <div class="icon">📦</div>
+                            <h3>Standard</h3>
+                            <p>Essential features for your event</p>
+                            <div class="price">Basic Package</div>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="package" value="premium">
+                        <div class="card-content">
+                            <div class="icon">⭐</div>
+                            <h3>Premium</h3>
+                            <p>Enhanced features and services</p>
+                            <div class="price">Popular Choice</div>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="package" value="royal">
+                        <div class="card-content">
+                            <div class="icon">👑</div>
+                            <h3>Royal</h3>
+                            <p>Luxury experience with all amenities</p>
+                            <div class="price">Premium Package</div>
+                        </div>
+                    </label>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Description and Images -->
+            <div class="step-container" id="step3">
+                <h2>Event Details</h2>
+                <div class="form-group">
+                    <label for="description">Event Description</label>
+                    <textarea id="description" name="description" rows="6" placeholder="Describe your event requirements, special needs, or any additional information..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="images">Upload Reference Images</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="images" name="images" multiple accept="image/*">
+                        <div class="file-upload-label">
+                            <div class="upload-icon">📁</div>
+                            <span>Click to upload or drag and drop</span>
+                            <small>PNG, JPG, GIF up to 10MB</small>
+                        </div>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Facility Categories -->
+            <div class="step-container" id="step4">
+                <h2>Select Facility Categories</h2>
+
+                <!-- A. Outdoor Facilities -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="outdoor" onclick="toggleCategory('outdoor')">
+                        <h3>A. Outdoor Facilities</h3>
+                    </label>
+                    <div id="facility_outdoor" class="facility-content">
+                        <div class="facility-grid">
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="garden" onclick="toggleDescription('outdoor_garden')">
+                                    <span>Garden / Lawn area</span>
+                                </label>
+                                <div id="desc_outdoor_garden" class="description-section">
+                                    <div id="list_outdoor_garden" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_garden" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_garden')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="stage_openair" onclick="toggleDescription('outdoor_stage_openair')">
+                                    <span>Stage area (open-air)</span>
+                                </label>
+                                <div id="desc_outdoor_stage_openair" class="description-section">
+                                    <div id="list_outdoor_stage_openair" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_stage_openair" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_stage_openair')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="tent" onclick="toggleDescription('outdoor_tent')">
+                                    <span>Waterproof Shade / German Tent</span>
+                                </label>
+                                <div id="desc_outdoor_tent" class="description-section">
+                                    <div id="list_outdoor_tent" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_tent" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_tent')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="fountain" onclick="toggleDescription('outdoor_fountain')">
+                                    <span>Fountain / Water body area</span>
+                                </label>
+                                <div id="desc_outdoor_fountain" class="description-section">
+                                    <div id="list_outdoor_fountain" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_fountain" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_fountain')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="pathway_lighting" onclick="toggleDescription('outdoor_pathway_lighting')">
+                                    <span>Pathway lighting</span>
+                                </label>
+                                <div id="desc_outdoor_pathway_lighting" class="description-section">
+                                    <div id="list_outdoor_pathway_lighting" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_pathway_lighting" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_pathway_lighting')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="entrance_gate" onclick="toggleDescription('outdoor_entrance_gate')">
+                                    <span>Decorative Entrance gate</span>
+                                </label>
+                                <div id="desc_outdoor_entrance_gate" class="description-section">
+                                    <div id="list_outdoor_entrance_gate" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_entrance_gate" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_entrance_gate')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="boundary" onclick="toggleDescription('outdoor_boundary')">
+                                    <span>Boundary wall / fencing</span>
+                                </label>
+                                <div id="desc_outdoor_boundary" class="description-section">
+                                    <div id="list_outdoor_boundary" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_boundary" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_boundary')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="parking_2w" onclick="toggleDescription('outdoor_parking_2w')">
+                                    <span>Parking space (2-wheeler)</span>
+                                </label>
+                                <div id="desc_outdoor_parking_2w" class="description-section">
+                                    <div id="list_outdoor_parking_2w" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_parking_2w" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_parking_2w')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="parking_4w" onclick="toggleDescription('outdoor_parking_4w')">
+                                    <span>Parking space (4-wheeler)</span>
+                                </label>
+                                <div id="desc_outdoor_parking_4w" class="description-section">
+                                    <div id="list_outdoor_parking_4w" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_parking_4w" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_parking_4w')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="parking_bus" onclick="toggleDescription('outdoor_parking_bus')">
+                                    <span>Parking space (Bus)</span>
+                                </label>
+                                <div id="desc_outdoor_parking_bus" class="description-section">
+                                    <div id="list_outdoor_parking_bus" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_parking_bus" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_parking_bus')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="driveway" onclick="toggleDescription('outdoor_driveway')">
+                                    <span>Driveway with lighting</span>
+                                </label>
+                                <div id="desc_outdoor_driveway" class="description-section">
+                                    <div id="list_outdoor_driveway" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_driveway" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_driveway')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="fire_hydrants" onclick="toggleDescription('outdoor_fire_hydrants')">
+                                    <span>Fire safety hydrants</span>
+                                </label>
+                                <div id="desc_outdoor_fire_hydrants" class="description-section">
+                                    <div id="list_outdoor_fire_hydrants" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_fire_hydrants" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_fire_hydrants')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="landscaped" onclick="toggleDescription('outdoor_landscaped')">
+                                    <span>Landscaped garden with trees</span>
+                                </label>
+                                <div id="desc_outdoor_landscaped" class="description-section">
+                                    <div id="list_outdoor_landscaped" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_landscaped" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_landscaped')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="washroom_outdoor" onclick="toggleDescription('outdoor_washroom_outdoor')">
+                                    <span>Outdoor washroom block</span>
+                                </label>
+                                <div id="desc_outdoor_washroom_outdoor" class="description-section">
+                                    <div id="list_outdoor_washroom_outdoor" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_washroom_outdoor" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_washroom_outdoor')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="kitchen_outdoor" onclick="toggleDescription('outdoor_kitchen_outdoor')">
+                                    <span>Open kitchen / catering zone</span>
+                                </label>
+                                <div id="desc_outdoor_kitchen_outdoor" class="description-section">
+                                    <div id="list_outdoor_kitchen_outdoor" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_kitchen_outdoor" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_kitchen_outdoor')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="dance_floor" onclick="toggleDescription('outdoor_dance_floor')">
+                                    <span>Open dance floor / DJ zone</span>
+                                </label>
+                                <div id="desc_outdoor_dance_floor" class="description-section">
+                                    <div id="list_outdoor_dance_floor" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_dance_floor" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_dance_floor')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="rain_shelter" onclick="toggleDescription('outdoor_rain_shelter')">
+                                    <span>Rain shelter area</span>
+                                </label>
+                                <div id="desc_outdoor_rain_shelter" class="description-section">
+                                    <div id="list_outdoor_rain_shelter" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_rain_shelter" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_rain_shelter')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="facility-item">
+                                <label>
+                                    <input type="checkbox" name="facility_outdoor" value="gazebo" onclick="toggleDescription('outdoor_gazebo')">
+                                    <span>Gazebo / resting huts</span>
+                                </label>
+                                <div id="desc_outdoor_gazebo" class="description-section">
+                                    <div id="list_outdoor_gazebo" class="description-list"></div>
+                                    <div class="add-description">
+                                        <input type="text" id="input_outdoor_gazebo" placeholder="Add description...">
+                                        <button type="button" onclick="addDescription('outdoor_gazebo')">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Indoor Facilities -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="indoor" onclick="toggleCategory('indoor')">
+                        <h3>B. Indoor Facilities</h3>
+                    </label>
+                    <div id="facility_indoor" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_indoor" value="banquet_hall"> Banquet Hall / Function Hall</label>
+                            <label><input type="checkbox" name="facility_indoor" value="ac"> Central / Split AC</label>
+                            <label><input type="checkbox" name="facility_indoor" value="roofing"> Waterproof roofing</label>
+                            <label><input type="checkbox" name="facility_indoor" value="soundproof"> Soundproof hall walls</label>
+                            <label><input type="checkbox" name="facility_indoor" value="changing_rooms"> Changing rooms (Bride & Groom)</label>
+                            <label><input type="checkbox" name="facility_indoor" value="vip_lounge"> VIP Lounge / Green Room</label>
+                            <label><input type="checkbox" name="facility_indoor" value="stage_inside"> Stage setup area inside</label>
+                            <label><input type="checkbox" name="facility_indoor" value="lift"> Lift / Elevator (if multi-floor)</label>
+                            <label><input type="checkbox" name="facility_indoor" value="flooring"> Wooden / Marble flooring</label>
+                            <label><input type="checkbox" name="facility_indoor" value="ceiling_hooks"> Decor-ready ceiling hooks</label>
+                            <label><input type="checkbox" name="facility_indoor" value="fire_exit"> Fire exit signs</label>
+                            <label><input type="checkbox" name="facility_indoor" value="smoke_detector"> Smoke detectors</label>
+                            <label><input type="checkbox" name="facility_indoor" value="fire_extinguisher"> Fire extinguishers</label>
+                            <label><input type="checkbox" name="facility_indoor" value="washrooms_indoor"> Indoor washrooms</label>
+                            <label><input type="checkbox" name="facility_indoor" value="reception_counter"> Reception counter area</label>
+                            <label><input type="checkbox" name="facility_indoor" value="registration_desk"> Guest registration / gift desk</label>
+                            <label><input type="checkbox" name="facility_indoor" value="waiting_lounge"> Waiting lounge</label>
+                            <label><input type="checkbox" name="facility_indoor" value="cloak_room"> Cloak room</label>
+                            <label><input type="checkbox" name="facility_indoor" value="resting_room"> Resting room / stay rooms</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. Power & Utilities -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="power" onclick="toggleCategory('power')">
+                        <h3>C. Power & Utilities</h3>
+                    </label>
+                    <div id="facility_power" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_power" value="gen_62"> Generator (62 KVA)</label>
+                            <label><input type="checkbox" name="facility_power" value="gen_82"> Generator (82 KVA)</label>
+                            <label><input type="checkbox" name="facility_power" value="gen_125"> Generator (125 KVA)</label>
+                            <label><input type="checkbox" name="facility_power" value="inverter"> Inverter backup</label>
+                            <label><input type="checkbox" name="facility_power" value="outlets"> Electrical outlets (multiple)</label>
+                            <label><input type="checkbox" name="facility_power" value="industrial_power"> Industrial load power connection</label>
+                            <label><input type="checkbox" name="facility_power" value="spotlights"> Spotlights & LED lights</label>
+                            <label><input type="checkbox" name="facility_power" value="decorative_lights"> Decorative lights</label>
+                            <label><input type="checkbox" name="facility_power" value="emergency_lighting"> Emergency lighting</label>
+                            <label><input type="checkbox" name="facility_power" value="fans_coolers"> Fans / Coolers / ACs</label>
+                            <label><input type="checkbox" name="facility_power" value="extension_boards"> Extension boards & cables</label>
+                            <label><input type="checkbox" name="facility_power" value="water_supply"> Water supply system</label>
+                            <label><input type="checkbox" name="facility_power" value="ro_water"> RO / Filtered water for guests</label>
+                            <label><input type="checkbox" name="facility_power" value="borewell"> Borewell or tank backup</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. Furniture & Setup -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="furniture" onclick="toggleCategory('furniture')">
+                        <h3>D. Furniture & Setup</h3>
+                    </label>
+                    <div id="facility_furniture" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_furniture" value="banquet_chairs"> Banquet chairs (standard)</label>
+                            <label><input type="checkbox" name="facility_furniture" value="cushion_chairs"> Cushion chairs</label>
+                            <label><input type="checkbox" name="facility_furniture" value="dining_tables"> Dining tables (round/rectangular)</label>
+                            <label><input type="checkbox" name="facility_furniture" value="table_covers"> Table covers & chair covers</label>
+                            <label><input type="checkbox" name="facility_furniture" value="stage_furniture"> Stage furniture (sofa, table, backdrop)</label>
+                            <label><input type="checkbox" name="facility_furniture" value="mandap"> Mandap base frame</label>
+                            <label><input type="checkbox" name="facility_furniture" value="buffet_counter"> Buffet counter base</label>
+                            <label><input type="checkbox" name="facility_furniture" value="bar_counter"> Cocktail bar counter base</label>
+                            <label><input type="checkbox" name="facility_furniture" value="dj_table"> DJ table / riser</label>
+                            <label><input type="checkbox" name="facility_furniture" value="selfie_point"> Selfie point frame</label>
+                            <label><input type="checkbox" name="facility_furniture" value="sofa_vip"> Sofa sets for VIPs</label>
+                            <label><input type="checkbox" name="facility_furniture" value="carpet"> Carpet / mats</label>
+                            <label><input type="checkbox" name="facility_furniture" value="wedding_throne"> Wedding throne / chairs</label>
+                            <label><input type="checkbox" name="facility_furniture" value="flower_stands"> Flower pot stands</label>
+                            <label><input type="checkbox" name="facility_furniture" value="podium"> Podium / mike stand</label>
+                            <label><input type="checkbox" name="facility_furniture" value="stall_frames"> Food stall partition frames</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. Sound, Light & Tech -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="sound" onclick="toggleCategory('sound')">
+                        <h3>E. Sound, Light & Tech</h3>
+                    </label>
+                    <div id="facility_sound" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_sound" value="sound_system"> Inbuilt sound system</label>
+                            <label><input type="checkbox" name="facility_sound" value="dj_space"> DJ space with electrical fitting</label>
+                            <label><input type="checkbox" name="facility_sound" value="led_screen"> LED screen / Projector facility</label>
+                            <label><input type="checkbox" name="facility_sound" value="lighting_truss"> Lighting truss setup points</label>
+                            <label><input type="checkbox" name="facility_sound" value="spotlights_decor"> Decorative spotlights</label>
+                            <label><input type="checkbox" name="facility_sound" value="dimmer"> Dimmer light system</label>
+                            <label><input type="checkbox" name="facility_sound" value="mic"> Wired / wireless mic support</label>
+                            <label><input type="checkbox" name="facility_sound" value="cctv"> CCTV cameras</label>
+                            <label><input type="checkbox" name="facility_sound" value="wifi"> Wi-Fi access (guest & staff)</label>
+                            <label><input type="checkbox" name="facility_sound" value="music_license"> Music license (if required)</label>
+                            <label><input type="checkbox" name="facility_sound" value="announcement"> Announcement speaker system</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F. Decoration & Theme Ready -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="decoration" onclick="toggleCategory('decoration')">
+                        <h3>F. Decoration & Theme Ready</h3>
+                    </label>
+                    <div id="facility_decoration" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_decoration" value="decor_hooks"> Decor support hooks</label>
+                            <label><input type="checkbox" name="facility_decoration" value="ceiling_points"> Ceiling hang points</label>
+                            <label><input type="checkbox" name="facility_decoration" value="mandap_frame"> Mandap / Stage decor-ready frame</label>
+                            <label><input type="checkbox" name="facility_decoration" value="flower_provision"> Flower décor area provision</label>
+                            <label><input type="checkbox" name="facility_decoration" value="backdrop"> Photo backdrop wall</label>
+                            <label><input type="checkbox" name="facility_decoration" value="arch"> Arch gate area</label>
+                            <label><input type="checkbox" name="facility_decoration" value="rangoli"> Rangoli / entry area space</label>
+                            <label><input type="checkbox" name="facility_decoration" value="led_string"> LED string light outlets</label>
+                            <label><input type="checkbox" name="facility_decoration" value="curtain_rail"> Curtain rail setup</label>
+                            <label><input type="checkbox" name="facility_decoration" value="decor_team"> In-house decoration team</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- G. Maintenance & Management -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="maintenance" onclick="toggleCategory('maintenance')">
+                        <h3>G. Maintenance & Management</h3>
+                    </label>
+                    <div id="facility_maintenance" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_maintenance" value="cleaning_staff"> Cleaning staff pre/post event</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="manager"> On-site manager</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="coordination_room"> Event coordination room</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="housekeeping"> Housekeeping staff</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="washroom_crew"> Washroom cleaning crew</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="security"> Security guards</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="gen_operator"> Generator operator</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="electrician"> Electrician on duty</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="fire_officer"> Fire safety officer</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="cctv_room"> CCTV monitoring room</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="waste_disposal"> Waste disposal area</label>
+                            <label><input type="checkbox" name="facility_maintenance" value="sewage"> Sewage / drainage system</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- H. Guest Facilities -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="guest" onclick="toggleCategory('guest')">
+                        <h3>H. Guest Facilities</h3>
+                    </label>
+                    <div id="facility_guest" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_guest" value="washrooms"> Washrooms (Male/Female/Staff)</label>
+                            <label><input type="checkbox" name="facility_guest" value="water_points"> Drinking water points</label>
+                            <label><input type="checkbox" name="facility_guest" value="first_aid"> First aid kit</label>
+                            <label><input type="checkbox" name="facility_guest" value="wheelchair"> Wheelchair accessibility</label>
+                            <label><input type="checkbox" name="facility_guest" value="baby_changing"> Baby changing area</label>
+                            <label><input type="checkbox" name="facility_guest" value="luggage"> Luggage holding area</label>
+                            <label><input type="checkbox" name="facility_guest" value="lost_found"> Lost & found desk</label>
+                            <label><input type="checkbox" name="facility_guest" value="emergency_exit"> Emergency exit signage</label>
+                            <label><input type="checkbox" name="facility_guest" value="room_stay"> Room stay / accommodation</label>
+                            <label><input type="checkbox" name="facility_guest" value="room_service"> Room service (if hotel/resort)</label>
+                            <label><input type="checkbox" name="facility_guest" value="helpdesk"> 24x7 help desk</label>
+                            <label><input type="checkbox" name="facility_guest" value="waiting_area"> Waiting area with seating</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- I. Catering & Kitchen Zone -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="catering" onclick="toggleCategory('catering')">
+                        <h3>I. Catering & Kitchen Zone</h3>
+                    </label>
+                    <div id="facility_catering" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_catering" value="catering_area"> Dedicated catering area</label>
+                            <label><input type="checkbox" name="facility_catering" value="kitchen_shed"> Open / Closed kitchen shed</label>
+                            <label><input type="checkbox" name="facility_catering" value="water_sink"> Water point & sink</label>
+                            <label><input type="checkbox" name="facility_catering" value="gas_connection"> Gas pipeline / connection area</label>
+                            <label><input type="checkbox" name="facility_catering" value="waste_unit"> Food waste disposal unit</label>
+                            <label><input type="checkbox" name="facility_catering" value="handwash"> Hand wash stations</label>
+                            <label><input type="checkbox" name="facility_catering" value="cold_storage"> Ice box / cold storage room</label>
+                            <label><input type="checkbox" name="facility_catering" value="plating_counter"> Food plating counters</label>
+                            <label><input type="checkbox" name="facility_catering" value="pantry"> Pantry / storage racks</label>
+                            <label><input type="checkbox" name="facility_catering" value="staff_space"> Service staff space</label>
+                            <label><input type="checkbox" name="facility_catering" value="catering_parking"> Catering parking zone</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- J. Parking & Entry -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="parking" onclick="toggleCategory('parking')">
+                        <h3>J. Parking & Entry</h3>
+                    </label>
+                    <div id="facility_parking" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_parking" value="separate_entry"> Separate entry for guests & staff</label>
+                            <label><input type="checkbox" name="facility_parking" value="exit_gate"> Exit gate / emergency gate</label>
+                            <label><input type="checkbox" name="facility_parking" value="covered_parking"> Covered parking</label>
+                            <label><input type="checkbox" name="facility_parking" value="parking_lighting"> Parking lighting</label>
+                            <label><input type="checkbox" name="facility_parking" value="valet"> Valet service area</label>
+                            <label><input type="checkbox" name="facility_parking" value="driver_room"> Driver waiting room</label>
+                            <label><input type="checkbox" name="facility_parking" value="security_cabin"> Security cabin at entry</label>
+                            <label><input type="checkbox" name="facility_parking" value="welcome_arch"> Guest welcome arch</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- K. Extra Premium Add-ons -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="premium_addons" onclick="toggleCategory('premium')">
+                        <h3>K. Extra Premium Add-ons</h3>
+                    </label>
+                    <div id="facility_premium" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_premium" value="rooms"> Rooms for stay (AC/Deluxe/Dormitory)</label>
+                            <label><input type="checkbox" name="facility_premium" value="pool"> Swimming pool access</label>
+                            <label><input type="checkbox" name="facility_premium" value="poolside"> Poolside party area</label>
+                            <label><input type="checkbox" name="facility_premium" value="kids_play"> Kids play area</label>
+                            <label><input type="checkbox" name="facility_premium" value="gym"> Gym / fitness room</label>
+                            <label><input type="checkbox" name="facility_premium" value="game_zone"> Game zone</label>
+                            <label><input type="checkbox" name="facility_premium" value="rooftop"> Rooftop dining area</label>
+                            <label><input type="checkbox" name="facility_premium" value="conference_room"> Conference room</label>
+                            <label><input type="checkbox" name="facility_premium" value="lounge_bar"> Lounge / bar area</label>
+                            <label><input type="checkbox" name="facility_premium" value="spa"> Spa room</label>
+                            <label><input type="checkbox" name="facility_premium" value="rain_dance"> Rain dance area</label>
+                            <label><input type="checkbox" name="facility_premium" value="theatre"> Mini theatre / projector hall</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L. Administrative & Booking -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="administrative" onclick="toggleCategory('admin')">
+                        <h3>L. Administrative & Booking</h3>
+                    </label>
+                    <div id="facility_admin" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_admin" value="online_booking"> Online booking support</label>
+                            <label><input type="checkbox" name="facility_admin" value="payment_gateway"> Payment gateway setup</label>
+                            <label><input type="checkbox" name="facility_admin" value="invoicing"> Invoicing / billing area</label>
+                            <label><input type="checkbox" name="facility_admin" value="contract"> Contract / document counter</label>
+                            <label><input type="checkbox" name="facility_admin" value="digital_board"> Digital display board</label>
+                            <label><input type="checkbox" name="facility_admin" value="wifi_checkin"> Wi-Fi enabled check-in system</label>
+                            <label><input type="checkbox" name="facility_admin" value="cctv_archive"> CCTV recording archive room</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- M. Amenities -->
+                <div class="category-section">
+                    <label class="category-header">
+                        <input type="checkbox" name="category" value="amenities" onclick="toggleCategory('amenities')">
+                        <h3>M. Amenities</h3>
+                    </label>
+                    <div id="facility_amenities" class="facility-content">
+                        <div class="facility-grid-simple">
+                            <label><input type="checkbox" name="facility_amenities" value="wifi"> Wi-Fi connectivity</label>
+                            <label><input type="checkbox" name="facility_amenities" value="air_conditioning"> Air conditioning</label>
+                            <label><input type="checkbox" name="facility_amenities" value="heating"> Heating system</label>
+                            <label><input type="checkbox" name="facility_amenities" value="power_backup"> Power backup / UPS</label>
+                            <label><input type="checkbox" name="facility_amenities" value="water_supply"> 24x7 water supply</label>
+                            <label><input type="checkbox" name="facility_amenities" value="elevator"> Elevator / Lift</label>
+                            <label><input type="checkbox" name="facility_amenities" value="ramp_access"> Wheelchair ramp access</label>
+                            <label><input type="checkbox" name="facility_amenities" value="disabled_washroom"> Disabled-friendly washrooms</label>
+                            <label><input type="checkbox" name="facility_amenities" value="baby_care"> Baby care room</label>
+                            <label><input type="checkbox" name="facility_amenities" value="prayer_room"> Prayer / Meditation room</label>
+                            <label><input type="checkbox" name="facility_amenities" value="smoking_zone"> Designated smoking zone</label>
+                            <label><input type="checkbox" name="facility_amenities" value="charging_points"> Mobile charging points</label>
+                            <label><input type="checkbox" name="facility_amenities" value="locker_facility"> Locker facility</label>
+                            <label><input type="checkbox" name="facility_amenities" value="atm"> ATM machine</label>
+                            <label><input type="checkbox" name="facility_amenities" value="medical_room"> Medical / First aid room</label>
+                            <label><input type="checkbox" name="facility_amenities" value="signage"> Directional signage</label>
+                            <label><input type="checkbox" name="facility_amenities" value="lost_found"> Lost and found counter</label>
+                            <label><input type="checkbox" name="facility_amenities" value="information_desk"> Information desk</label>
+                            <label><input type="checkbox" name="facility_amenities" value="coat_check"> Coat check / Cloakroom</label>
+                            <label><input type="checkbox" name="facility_amenities" value="umbrella_stand"> Umbrella stand</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
+                    <button type="button" class="btn btn-success" onclick="submitForm()">Review & Submit</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Summary Modal -->
+        <div id="summaryModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Booking Summary</h2>
+                    <span class="close" onclick="closeModal()">&times;</span>
+                </div>
+                <div class="modal-body" id="summaryContent">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Edit</button>
+                    <button type="button" class="btn btn-success" onclick="confirmSubmit()">Confirm & Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
